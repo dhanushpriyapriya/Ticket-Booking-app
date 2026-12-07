@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wayfarer | Bus tickets made easy</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">W</span> wayfarer</a>
+    <span class="top-note">Your next journey starts here</span>
+</header>
+<main>
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">TRAVEL YOUR WAY</p>
+            <h1>Good trips.<br><span>Great memories.</span></h1>
+            <p class="hero-text">Find your bus, pick your seat, and make the journey yours.</p>
+        </div>
+        <div class="search-card">
+            <p class="card-eyebrow">PLAN YOUR JOURNEY</p>
+            <h2>Where are you headed?</h2>
+            <form action="/trips" method="get" class="search-form">
+                <label>From
+                    <select name="from" required>
+                        <option value="" disabled selected>Select a city</option>
+                        <option th:each="city : ${cities}" th:value="${city}" th:text="${city}"></option>
+                    </select>
+                </label>
+                <label>To
+                    <select name="to" required>
+                        <option value="" disabled selected>Select a city</option>
+                        <option th:each="city : ${cities}" th:value="${city}" th:text="${city}"></option>
+                    </select>
+                </label>
+                <label class="date-field">Travel date
+                    <input type="date" name="travelDate" th:value="${travelDate}" th:attr="min=${travelDate}" required>
+                </label>
+                <button class="button button-primary" type="submit">Search buses <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="form-hint">Available routes: Chennai, Bengaluru, Coimbatore and Madurai</p>
+        </div>
+    </section>
+    <section class="features">
+        <article><span class="feature-icon">01</span><div><h3>Choose your ride</h3><p>Compare bus types, times and fares.</p></div></article>
+        <article><span class="feature-icon">02</span><div><h3>Pick your seat</h3><p>See available seats before you book.</p></div></article>
+        <article><span class="feature-icon">03</span><div><h3>Travel happy</h3><p>Get your ticket confirmation instantly.</p></div></article>
+    </section>
+</main>
+<footer>Wayfarer Bus Booking <span>•</span> Demo project</footer>
+</body>
+</html>

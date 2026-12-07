@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Available buses | Wayfarer</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">W</span> wayfarer</a>
+    <a class="text-link" th:href="@{/}">← Change search</a>
+</header>
+<main class="page-shell">
+    <p class="eyebrow">YOUR JOURNEY</p>
+    <h1 class="page-title"><span th:text="${from}">Chennai</span> <span class="route-arrow">→</span> <span th:text="${to}">Bengaluru</span></h1>
+    <p class="page-subtitle">Buses for <strong th:text="${#temporals.format(travelDate, 'EEE, dd MMM yyyy')}">date</strong></p>
+
+    <div th:if="${#lists.isEmpty(trips)}" class="empty-state">
+        <div class="empty-icon">↗</div>
+        <h2>No buses on this route yet</h2>
+        <p>Try one of the routes available on the home page.</p>
+        <a class="button button-primary" th:href="@{/}">Search another route</a>
+    </div>
+    <section class="trip-list" th:unless="${#lists.isEmpty(trips)}">
+        <article class="trip-card" th:each="trip : ${trips}">
+            <div class="operator">
+                <span class="operator-mark">W</span>
+                <div><h2 th:text="${trip.operator}">Operator</h2><p th:text="${trip.busType}">AC Sleeper</p></div>
+            </div>
+            <div class="trip-time">
+                <div><strong th:text="${#temporals.format(trip.departure, 'HH:mm')}">21:00</strong><span th:text="${trip.from}">From</span></div>
+                <div class="duration"><span>OVERNIGHT</span><i></i></div>
+                <div><strong th:text="${#temporals.format(trip.arrival, 'HH:mm')}">05:30</strong><span th:text="${trip.to}">To</span></div>
+            </div>
+            <div class="trip-action">
+                <p class="seat-count"><strong th:text="${#lists.size(trip.availableSeats)}">40</strong> seats left</p>
+                <p class="fare">₹<span th:text="${#numbers.formatDecimal(trip.fare, 1, 0)}">850</span></p>
+                <a class="button button-primary" th:href="@{/book(tripId=${trip.id},travelDate=${travelDate})}">Select seats</a>
+            </div>
+        </article>
+    </section>
+</main>
+<footer>Wayfarer Bus Booking <span>•</span> Demo project</footer>
+</body>
+</html>

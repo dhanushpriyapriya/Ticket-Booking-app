@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book your seat | Wayfarer</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">W</span> wayfarer</a>
+    <a class="text-link" th:href="@{/}">← Back to search</a>
+</header>
+<main class="page-shell narrow-shell">
+    <p class="eyebrow">ALMOST THERE</p>
+    <h1 class="page-title">Book your seat</h1>
+    <p class="page-subtitle">A few details and you're ready to go.</p>
+    <div class="booking-layout">
+        <section class="form-card">
+            <div class="alert" role="alert" th:if="${error}" th:text="${error}"></div>
+            <form th:action="@{/book}" method="post" class="booking-form">
+                <input type="hidden" name="tripId" th:value="${trip.id}">
+                <input type="hidden" name="travelDate" th:value="${travelDate}">
+                <label>Passenger name
+                    <input type="text" name="passengerName" placeholder="Name as on your ID" maxlength="80" required>
+                </label>
+                <label>Phone number
+                    <input type="tel" name="phone" placeholder="Your contact number" minlength="8" maxlength="20" required>
+                </label>
+                <label>Choose a seat
+                    <select name="seatNumber" required>
+                        <option value="" disabled selected>Select an available seat</option>
+                        <option th:each="seat : ${trip.availableSeats}" th:value="${seat}" th:text="${'Seat ' + seat}"></option>
+                    </select>
+                </label>
+                <button class="button button-primary button-wide" type="submit">Confirm booking <span aria-hidden="true">→</span></button>
+            </form>
+        </section>
+        <aside class="summary-card">
+            <p class="card-eyebrow">TRIP SUMMARY</p>
+            <h2 th:text="${trip.operator}">Operator</h2>
+            <p class="bus-label" th:text="${trip.busType}">Bus type</p>
+            <div class="summary-route"><span th:text="${trip.from}">From</span><b>→</b><span th:text="${trip.to}">To</span></div>
+            <p class="summary-date" th:text="${#temporals.format(travelDate, 'EEE, dd MMM yyyy')}">Travel date</p>
+            <div class="summary-times">
+                <span th:text="${#temporals.format(trip.departure, 'HH:mm')}">21:00</span>
+                <span th:text="${#temporals.format(trip.arrival, 'HH:mm')}">05:30</span>
+            </div>
+            <div class="summary-total"><span>Ticket fare</span><strong>₹<span th:text="${#numbers.formatDecimal(trip.fare, 1, 0)}">850</span></strong></div>
+        </aside>
+    </div>
+</main>
+<footer>Wayfarer Bus Booking <span>•</span> Demo project</footer>
+</body>
+</html>
